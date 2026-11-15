@@ -3,6 +3,9 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:number_trivia_app/features/number_trivia/presentation/bloc/number_bloc/trivia_bloc.dart';
+import 'package:number_trivia_app/features/number_trivia/presentation/widgets/query_button.dart';
+import 'package:number_trivia_app/features/number_trivia/presentation/widgets/search_bar.dart';
+import 'package:number_trivia_app/features/number_trivia/presentation/widgets/trivia_appbar.dart';
 
 TextEditingController numbersController = TextEditingController();
 
@@ -12,15 +15,7 @@ class Home extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.green,
-        title: Text("Number Trivia"),
-        titleTextStyle: TextStyle(
-          color: Colors.white,
-          fontSize: 30,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
+      appBar: TriviaAppbar(),
       body: Padding(
         padding: const EdgeInsets.all(10.0),
         child: Column(
@@ -40,49 +35,28 @@ class Home extends StatelessWidget {
               ),
             ),
             SizedBox(height: 10),
-            TextFormField(
-              controller: numbersController,
-              decoration: InputDecoration(
-                border: ShapedInputBorder(shape: BoxBorder.all()),
-                hint: Text("Input a number"),
-              ),
-            ),
+            FeatureSearchBar(numbersController: numbersController),
             SizedBox(height: 5),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 Expanded(
-                  child: FilledButton(
-                    style: FilledButton.styleFrom(
-                      backgroundColor: Colors.green,
-
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.zero,
-                      ),
-                    ),
-
-                    onPressed: () {},
-                    child: Text('Search'),
+                  child: QueryButton(
+                    textColor: Colors.white,
+                    buttonColor: Colors.green,
+                    buttonText: "Search",
                   ),
                 ),
                 SizedBox(width: 5),
                 Expanded(
-                  child: FilledButton(
-                    style: FilledButton.styleFrom(
-                      backgroundColor: Colors.grey,
-
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.zero,
-                      ),
-                    ),
-
-                    onPressed: () {},
-                    child: Text('Get random trivia'),
+                  child: QueryButton(
+                    textColor: Colors.black,
+                    buttonColor: const Color.fromARGB(255, 223, 218, 218),
+                    buttonText: "Get random Trivia",
                   ),
                 ),
               ],
             ),
-            SizedBox(height: 5),
           ],
         ),
       ),
