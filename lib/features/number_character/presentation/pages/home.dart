@@ -2,10 +2,10 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:number_trivia_app/features/number_trivia/presentation/bloc/number_bloc/trivia_bloc.dart';
-import 'package:number_trivia_app/features/number_trivia/presentation/widgets/query_button.dart';
-import 'package:number_trivia_app/features/number_trivia/presentation/widgets/search_bar.dart';
-import 'package:number_trivia_app/features/number_trivia/presentation/widgets/trivia_appbar.dart';
+import 'package:number_trivia_app/features/number_character/presentation/bloc/number_bloc/trivia_bloc.dart';
+import 'package:number_trivia_app/features/number_character/presentation/widgets/query_button.dart';
+import 'package:number_trivia_app/features/number_character/presentation/widgets/search_bar.dart';
+import 'package:number_trivia_app/features/number_character/presentation/widgets/trivia_appbar.dart';
 
 TextEditingController numbersController = TextEditingController();
 
