@@ -27,16 +27,16 @@ void main() {
   test('should get the character name for the number from the repo', () async {
     // arrange
     final testNumber = 1;
-    final testNumberTrivia = NumberCharacter(id: 555555, name: "zozo");
+    final testNumberCharacter = NumberCharacter(id: 555555, name: "zozo");
 
     when(mockNumberCharacterRepository.getCharacterName(any))
-        .thenAnswer((_) async => Right(testNumberTrivia));
+        .thenAnswer((_) async => Right(testNumberCharacter));
 
     // act
     final result = await useCase(params: Params(id: testNumber));
 
     // assert
-    expect(result, Right(testNumberTrivia));
+    expect(result, Right(testNumberCharacter));
     verify(mockNumberCharacterRepository.getCharacterName(testNumber));
     verifyNoMoreInteractions(mockNumberCharacterRepository);
   });
