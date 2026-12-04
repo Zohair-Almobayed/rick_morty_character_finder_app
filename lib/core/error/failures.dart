@@ -12,6 +12,6 @@ class ServerFailure extends Failure {
   const ServerFailure(super.properties);
 }
 
-class CachFailure extends Failure {
+class CacheFailure extends Failure {
   const new(super.properties);
 }

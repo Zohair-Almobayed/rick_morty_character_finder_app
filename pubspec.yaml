@@ -40,8 +40,12 @@ dependencies:
   dio: ^5.11.1
   get_it: ^9.3.0
   dartz: ^0.10.1
-  connectivity: ^3.0.6
-  shared_preferences: ^2.5.6
+  # for caching
+  shared_preferences:
+    ^2.5.6
+    # connectivity (or its successing package) is used to determine the network that the phone is connected to and doesn't verify actual internet connection , so we will use other package.(internet checker package)
+  connectivity_plus: ^7.3.2
+  internet_connection_checker_plus: ^3.1.2
 
 dev_dependencies:
   flutter_test:

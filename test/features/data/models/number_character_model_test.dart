@@ -21,19 +21,16 @@ void main() {
     },
   );
   group('fromJson', () {
-    test(
-      'should return a valid number when the JSON number is an int',
-      () async {
-        //arange
-        final Map<String, dynamic> jsonMap = json.decode(
-          fixture('character.json'),
-        );
-        //act
-        final result = NumberCharacterModel.fromJson(jsonMap);
-        //assert
-        expect(result, testNumberCharacterModel);
-      },
-    );
+    test('should return a valid model obj value when the input to JSON is an int as id', () async {
+      //arange
+      final Map<String, dynamic> jsonMap = json.decode(
+        fixture('character.json'),
+      );
+      //act
+      final result = NumberCharacterModel.fromJson(jsonMap);
+      //assert
+      expect(result, testNumberCharacterModel);
+    });
   });
 
   group('ToJson', () {

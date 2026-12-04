@@ -36,9 +36,9 @@ void main() {
     final result = await useCase(params: Params(id: testNumber));
 
     // assert
-    expect(result, Right(testNumberCharacter));
     verify(mockNumberCharacterRepository.getCharacterName(testNumber));
     verifyNoMoreInteractions(mockNumberCharacterRepository);
+    expect(result, Right(testNumberCharacter));
   });
   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 }
