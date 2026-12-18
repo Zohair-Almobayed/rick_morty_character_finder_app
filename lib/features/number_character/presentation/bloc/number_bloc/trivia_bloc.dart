@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:number_trivia_app/features/number_character/domain/entities/number_character.dart';
 
 part 'trivia_state.dart';
 part 'trivia_events.dart';

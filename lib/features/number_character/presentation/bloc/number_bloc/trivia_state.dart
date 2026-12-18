@@ -1,24 +1,25 @@
 part of 'trivia_bloc.dart';
 
 sealed class TriviaState extends Equatable {
-  final String triviaData;
-  const TriviaState(this.triviaData);
   @override
-  List<Object?> get props => [triviaData];
+  List<Object?> get props => [];
 }
 
-final class TriviaIntitalState extends TriviaState {
-  const new(super.triviaData);
-}
+final class TriviaIntitalState extends TriviaState {}
 
-final class LoadingTrivia extends TriviaState {
-  const new(super.triviaData);
-}
+final class LoadingTrivia extends TriviaState {}
 
 final class LoadedTrivia extends TriviaState {
-  const new(super.triviaData);
+  final NumberCharacter numberCharacter;
+
+  new({required this.numberCharacter});
+  @override
+  List<Object?> get props => [numberCharacter];
 }
 
-final class CachedTrivia extends TriviaState {
-  const new(super.triviaData);
+final class ErrorTrivia extends TriviaState {
+  final String message;
+  new({required this.message});
+  @override
+  List<Object?> get props => [message];
 }

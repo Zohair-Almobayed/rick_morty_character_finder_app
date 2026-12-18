@@ -15,3 +15,11 @@ class ServerFailure extends Failure {
 class CacheFailure extends Failure {
   const new(super.properties);
 }
+
+class StringToIntegerConversionFailure extends Failure {
+  const new(super.properties);
+}
+
+class UnsignedIntegerFailure extends Failure {
+  const new(super.properties);
+}

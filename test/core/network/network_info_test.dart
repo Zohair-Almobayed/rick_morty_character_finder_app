@@ -31,5 +31,6 @@ void main() {
         expect(result, testHasInternetConnection);
       },
     );
+    
   });
 }
