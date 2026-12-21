@@ -20,20 +20,17 @@ class Home extends StatelessWidget {
         padding: const EdgeInsets.all(10.0),
         child: Column(
           children: [
-            SizedBox(
-              height: MediaQuery.sizeOf(context).height / 2.8,
-              width: MediaQuery.sizeOf(context).width,
-              child: Center(
-                child: BlocBuilder<TriviaBloc, TriviaState>(
-                  builder: (context, state) {
-                    return Text(
-                      state.triviaData,
-                      style: TextStyle(fontSize: 30),
-                    );
-                  },
-                ),
-              ),
-            ),
+            // SizedBox(
+            //   height: MediaQuery.sizeOf(context).height / 2.8,
+            //   width: MediaQuery.sizeOf(context).width,
+            //   child: Center(
+            //     child: BlocBuilder<TriviaBloc, TriviaState>(
+            //       builder: (context, state) {
+            //         return Text('wait', style: TextStyle(fontSize: 30));
+            //       },
+            //     ),
+            //   ),
+            // ),
             SizedBox(height: 10),
             FeatureSearchBar(numbersController: numbersController),
             SizedBox(height: 5),

@@ -3,8 +3,10 @@ import 'package:number_trivia_app/core/error/excecptions.dart';
 import 'package:number_trivia_app/core/error/failures.dart';
 
 import 'package:number_trivia_app/core/network/network_info.dart';
+import 'package:number_trivia_app/core/use_cases/use_case.dart';
 import 'package:number_trivia_app/features/number_character/data/data_sources/number_character_local_data_source/number_character_local_data_source.dart';
 import 'package:number_trivia_app/features/number_character/data/data_sources/number_character_remote_data_source/number_character_remote_data_source.dart';
+import 'package:number_trivia_app/features/number_character/data/models/number_character_model.dart';
 import 'package:number_trivia_app/features/number_character/domain/entities/number_character.dart';
 import 'package:number_trivia_app/features/number_character/domain/repositories/number_character_repository.dart';
 

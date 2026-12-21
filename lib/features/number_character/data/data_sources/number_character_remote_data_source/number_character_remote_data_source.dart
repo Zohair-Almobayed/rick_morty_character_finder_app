@@ -1,3 +1,4 @@
+import 'package:number_trivia_app/core/use_cases/use_case.dart';
 import 'package:number_trivia_app/features/number_character/data/models/number_character_model.dart';
 
 abstract class NumberCharacterRemoteDataSource {

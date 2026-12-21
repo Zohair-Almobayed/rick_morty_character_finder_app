@@ -10,6 +10,7 @@ final class TriviaIntitalState extends TriviaState {}
 final class LoadingTrivia extends TriviaState {}
 
 final class LoadedTrivia extends TriviaState {
+  //entity
   final NumberCharacter numberCharacter;
 
   new({required this.numberCharacter});
