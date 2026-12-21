@@ -6,8 +6,10 @@ import 'package:number_trivia_app/features/number_character/domain/repositories/
 import 'package:number_trivia_app/features/number_character/domain/use_cases/get_character_name.dart';
 import 'package:number_trivia_app/features/number_character/presentation/bloc/number_bloc/trivia_bloc.dart';
 import 'package:number_trivia_app/features/number_character/presentation/pages/home.dart';
+import 'package:number_trivia_app/injections_container.dart' as ddd;
 
-void main() {
+void main() async {
+  await ddd.init();
   runApp(const MyApp());
 }
 
