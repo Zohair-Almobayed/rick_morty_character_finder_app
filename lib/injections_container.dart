@@ -13,8 +13,9 @@ import 'package:number_trivia_app/features/number_character/domain/repositories/
 import 'package:number_trivia_app/features/number_character/domain/use_cases/get_character_name%20_random.dart';
 import 'package:number_trivia_app/features/number_character/domain/use_cases/get_character_name.dart';
 import 'package:number_trivia_app/features/number_character/presentation/bloc/number_bloc/trivia_bloc.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+//import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 final serviceLocater = GetIt.instance;
 Future<void> init() async {

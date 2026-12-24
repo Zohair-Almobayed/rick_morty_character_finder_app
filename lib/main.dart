@@ -6,10 +6,12 @@ import 'package:number_trivia_app/features/number_character/domain/repositories/
 import 'package:number_trivia_app/features/number_character/domain/use_cases/get_character_name.dart';
 import 'package:number_trivia_app/features/number_character/presentation/bloc/number_bloc/trivia_bloc.dart';
 import 'package:number_trivia_app/features/number_character/presentation/pages/home.dart';
-import 'package:number_trivia_app/injections_container.dart' as ddd;
+import 'package:number_trivia_app/injections_container.dart' as disl;
 
+//!disl stands for dependency injection service locater.
 void main() async {
-  await ddd.init();
+  WidgetsFlutterBinding.ensureInitialized();
+  await disl.init();
   runApp(const MyApp());
 }
 
@@ -19,13 +21,12 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    //return BlocProvider(
-    //create: (context) => TriviaBloc(getCharacterNameUseCase: GetCharacterName(),inputConverterTool: InputConverter()),
-    //child:
-    return MaterialApp(
-      initialRoute: RoutesOfFeature1.home,
-      routes: {RoutesOfFeature1.home: (context) => const Home()},
+    return BlocProvider(
+      create: (context) => disl.serviceLocater<TriviaBloc>(),      
+      child: MaterialApp(      
+        initialRoute: RoutesOfFeature1.home,
+        routes: {RoutesOfFeature1.home: (context) => const Home()},
+      ),
     );
-    //);
   }
 }

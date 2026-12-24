@@ -4,7 +4,14 @@ final class QueryButton extends StatelessWidget {
   final String buttonText;
   final Color buttonColor;
   final Color textColor;
-  const new({super.key, required this.buttonColor, required this.buttonText,required this.textColor});
+  final void Function()? _onPressed;
+  const new({
+    super.key,
+    required this.buttonColor,
+    required this.buttonText,
+    required this.textColor,
+    required this._onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +22,7 @@ final class QueryButton extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
       ),
 
-      onPressed: () {},
+      onPressed: _onPressed,
       child: Text(buttonText, style: TextStyle(color: textColor)),
     );
   }
