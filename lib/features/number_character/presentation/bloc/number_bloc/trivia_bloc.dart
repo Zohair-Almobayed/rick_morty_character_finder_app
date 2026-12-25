@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:number_trivia_app/core/error/failure_messages.dart';
 import 'package:number_trivia_app/core/error/failures.dart';
@@ -35,7 +36,7 @@ final class TriviaBloc extends Bloc<TriviaEvents, TriviaState> {
     final inputEither = inputConverterTool.StringToUnsignedInteger(
       event.numberString,
     );
-    inputEither.fold(
+    await inputEither.fold(
       (failure) {
         emit(
           ErrorTrivia(
@@ -45,9 +46,11 @@ final class TriviaBloc extends Bloc<TriviaEvents, TriviaState> {
       },
       (integerSuccess) async {
         emit(LoadingTrivia());
+
         final useCaseEither = await getCharacterNameUseCase(
           params: Params(id: integerSuccess),
         );
+
         useCaseEither.fold(
           (failure) {
             switch (failure) {

@@ -43,7 +43,7 @@ class Home extends StatelessWidget {
                 };
               },
             ),
-    
+
             SizedBox(height: 10),
             Form(
               key: _formKey,
@@ -64,14 +64,10 @@ class Home extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
                       Expanded(
+                        flex: 1,
                         child: QueryButton(
                           textColor: Colors.white,
-                          buttonColor: const Color.fromARGB(
-                            255,
-                            63,
-                            226,
-                            226,
-                          ),
+                          buttonColor: const Color.fromARGB(255, 63, 226, 226),
                           buttonText: "Go",
                           onPressed: () {
                             if (_formKey.currentState!.validate()) {
@@ -82,17 +78,13 @@ class Home extends StatelessWidget {
                           },
                         ),
                       ),
-    
+
                       SizedBox(width: 5),
                       Expanded(
+                        flex: 1,
                         child: QueryButton(
                           textColor: Colors.black,
-                          buttonColor: const Color.fromARGB(
-                            255,
-                            223,
-                            218,
-                            218,
-                          ),
+                          buttonColor: const Color.fromARGB(255, 223, 218, 218),
                           buttonText: "Get random Trivia",
                           onPressed: () {
                             searchRandomCharacter(context);

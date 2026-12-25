@@ -22,8 +22,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => disl.serviceLocater<TriviaBloc>(),      
-      child: MaterialApp(      
+      create: (context) => disl.serviceLocater<TriviaBloc>(),
+      child: MaterialApp(
         initialRoute: RoutesOfFeature1.home,
         routes: {RoutesOfFeature1.home: (context) => const Home()},
       ),

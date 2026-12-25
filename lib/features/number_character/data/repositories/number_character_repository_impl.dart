@@ -25,20 +25,20 @@ class NumberCharacterRepositoryImpl implements NumberCharacterRepository {
   Future<Either<Failure, NumberCharacter>> getCharacterName(int id) async {
     if (await networkInfo.isConnected) {
       try {
-        final remoteDateSource = await numberCharacterRemoteDataSource
-            .getCharacterName(id);
-        await numberCharacterLocalDataSource.cacheNumberCharacter(
-          remoteDateSource,
+        // ignore: non_constant_identifier_names
+        final APIData = await numberCharacterRemoteDataSource.getCharacterName(
+          id,
         );
-        return Right(remoteDateSource);
+        await numberCharacterLocalDataSource.cacheNumberCharacter(APIData);
+        return Right(APIData);
       } on ServerException {
         return left(ServerFailure([]));
       }
     } else {
       try {
-        final characterEntity = await numberCharacterLocalDataSource
+        final cachedData = await numberCharacterLocalDataSource
             .getLastNumberCharacter();
-        return Right(characterEntity);
+        return Right(cachedData);
       }
       //on CacheException will "catch the thrown error " from the implementation of the "getLastNumberCharacter()" method.
       on CacheException {

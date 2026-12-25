@@ -16,6 +16,7 @@ class NumberCharacterRemoteDataSourceImpl
       headers: {"Content-Type": "application/json"},
     );
     if (response.statusCode == 200) {
+      //response.body is a jsonString , and json.decode(response.body) will result in decoding that jsonString and computing a map resembling the original json data.
       return NumberCharacterModel.fromJson(json.decode(response.body));
     } else {
       throw ServerException();

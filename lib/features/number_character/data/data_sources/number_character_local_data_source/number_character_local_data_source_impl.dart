@@ -29,6 +29,7 @@ class NumberCharacterLocalDataSourceImpl
   Future<void> cacheNumberCharacter(NumberCharacterModel characterToCache) {
     return sharedPreferences.setString(
       CACHED_NUMBER_CHARACTER,
+      // json.encode will convert the map value into a jsonString .
       json.encode(characterToCache.toJson()),
     );
   }
